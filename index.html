@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国際ブランドジューリー流通協会株式会社</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --blue: #1a5f7a;
+      --blue-light: #2d8bb8;
+      --blue-bg: #e8f4f8;
+      --text: #333;
+      --text-muted: #666;
+    }
+    body {
+      font-family: 'Microsoft YaHei', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background: #fff;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* 语言切换：默认显示中文 */
+    .lang-ja { display: none !important; }
+    html[data-lang="ja"] .lang-ja { display: block !important; }
+    html[data-lang="ja"] .lang-zh { display: none !important; }
+    /* 内联元素在显示时保持可见 */
+    html[data-lang="ja"] .lang-ja span { display: inline !important; }
+    html[data-lang="ja"] .lang-ja strong { display: block !important; }
+
+    /* Header */
+    header {
+      background: #fff;
+      border-bottom: 2px solid var(--blue);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--blue);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--blue); }
+    .lang-switch {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .lang-switch button {
+      background: none;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border-radius: 4px;
+    }
+    .lang-switch button:hover,
+    .lang-switch button.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--blue-bg);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--blue);
+      margin-bottom: 0.75rem;
+    }
+    .hero p {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      color: var(--blue);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--blue);
+    }
+    .about p {
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Company info */
+    .company-info {
+      background: #f8fafb;
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+    }
+    .company-info dl {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .company-info dt {
+      font-weight: bold;
+      color: var(--blue);
+      font-size: 0.9rem;
+    }
+    .company-info dd { margin-left: 0; }
+
+    /* Services */
+    .services {
+      background: #fff;
+    }
+    .services h2 { text-align: center; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border: 2px solid var(--blue-bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 8px 24px rgba(26, 95, 122, 0.12);
+    }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1rem;
+      background: var(--blue-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--blue);
+      margin-bottom: 0.35rem;
+    }
+    .card .tagline {
+      font-size: 0.85rem;
+      color: var(--blue-light);
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    /* Advantages */
+    .advantages ul {
+      list-style: none;
+    }
+    .advantages li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background: var(--blue-bg);
+      border-radius: 8px;
+    }
+    .advantages .num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .advantages strong { display: block; margin-bottom: 0.25rem; color: var(--blue); }
+
+    /* Contact */
+    .contact .company-info { margin-top: 1rem; }
+    .contact a[href^="http"] {
+      color: var(--blue);
+      text-decoration: none;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+    .contact a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      position: relative;
+      padding-bottom: 4rem;
+    }
+    .footer-arc {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: var(--blue);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      transform: scaleX(1.2);
+    }
+    .footer-inner {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      text-align: center;
+      color: #fff;
+      background: var(--blue);
+      padding-top: 2.5rem;
+    }
+    .footer-inner .name { font-weight: bold; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .footer-inner .addr { font-size: 0.9rem; opacity: 0.95; }
+    .footer-inner .copy { font-size: 0.8rem; margin-top: 1rem; opacity: 0.9; }
+
+    @media (max-width: 640px) {
+      header { padding: 1rem; flex-direction: column; align-items: flex-start; }
+      nav { width: 100%; }
+      section { padding: 1.5rem 1rem; }
+      .hero { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo lang-zh">国際ブランドジューリー流通協会株式会社</div>
+    <div class="logo lang-ja">国際ブランドジューリー流通協会株式会社</div>
+    <nav>
+      <a href="#about" class="lang-zh">协会简介</a>
+      <a href="#about" class="lang-ja">協会について</a>
+      <a href="#services" class="lang-zh">服务项目</a>
+      <a href="#services" class="lang-ja">サービス</a>
+      <a href="#advantages" class="lang-zh">我们的优势</a>
+      <a href="#advantages" class="lang-ja">強み</a>
+      <a href="#contact" class="lang-zh">联系方式</a>
+      <a href="#contact" class="lang-ja">お問い合わせ</a>
+      <div class="lang-switch">
+        <button type="button" data-lang="zh" class="active" aria-pressed="true">中文</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="lang-zh">国际品牌珠宝流通，信赖与专业</h1>
+      <h1 class="lang-ja">国際ブランドジュエリーの流通と、信頼の専門サービス</h1>
+      <p class="lang-zh">联结品牌、渠道与消费者，提供鉴定、培训与安心保障。</p>
+      <p class="lang-ja">ブランド・チャネル・消費者の架け橋。鑑定・研修・安心の補償を提供。</p>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="lang-zh">协会简介</h2>
+      <h2 class="lang-ja">協会について</h2>
+      <p class="lang-zh">本协会致力于促进国际品牌珠宝的正品流通与消费者权益保障，通过鉴定服务、从业者培训及与权威机构合作，为行业提供可信赖的解决方案。</p>
+      <p class="lang-ja">当協会は、国際ブランドジュエリーの正規流通と消費者の権利保護に努め、鑑定サービス・従業者研修・権威機関との連携により、信頼できるソリューションを提供します。</p>
+    </section>
+
+    <section id="services" class="services">
+      <h2 class="lang-zh">服务项目</h2>
+      <h2 class="lang-ja">サービス</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">A</div>
+          <h3>AOI株式会社</h3>
+          <p class="tagline lang-zh">AI 客户获取解决方案</p>
+          <p class="tagline lang-ja">AI顧客獲得ソリューション</p>
+          <p class="lang-zh">运用 AI 为珠宝零售与品牌提供获客与营销支持，提升转化与复购。</p>
+          <p class="lang-ja">AIを活用し、ジュエリー小売・ブランドの顧客獲得とマーケティングを支援し、コンバージョンとリピートを高めます。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">IJBA</div>
+          <h3>国際ジュエリーブランド協会</h3>
+          <p class="tagline lang-zh">全额赔偿鉴定服务</p>
+          <p class="tagline lang-ja">全額補償鑑定サービス</p>
+          <p class="lang-zh">提供带全额赔偿保障的珠宝鉴定服务，让消费者与商家更有信心。</p>
+          <p class="lang-ja">全額補償付きのジュエリー鑑定サービスで、消費者と販売者双方に安心をご提供します。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">NGTC</div>
+          <h3>NGTC珠宝国检集团培训（日本分校）</h3>
+          <p class="tagline lang-zh">宝石鉴定、研修</p>
+          <p class="tagline lang-ja">宝石鑑定、研修</p>
+          <p class="lang-zh">引进中国国检 NGTC 标准，在日本开展宝石鉴定与从业者培训。</p>
+          <p class="lang-ja">中国国検NGTC基準を導入し、日本で宝石鑑定と従業者研修を実施しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages" class="advantages">
+      <h2 class="lang-zh">我们的优势</h2>
+      <h2 class="lang-ja">強み</h2>
+      <ul>
+        <li>
+          <span class="num">1</span>
+          <div>
+            <strong class="lang-zh">国际标准与本地服务结合</strong>
+            <strong class="lang-ja">国際基準と現地サービスの融合</strong>
+            <span class="lang-zh">依托国际权威标准，在日本提供贴近本地需求的鉴定与培训服务。</span>
+            <span class="lang-ja">国際的な権威基準に基づき、日本国内でニーズに合わせた鑑定・研修サービスを提供します。</span>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div>
+            <strong class="lang-zh">鉴定与培训一体化</strong>
+            <strong class="lang-ja">鑑定と研修の一体的提供</strong>
+            <span class="lang-zh">从鉴定服务到从业者培训，形成完整服务链条。</span>
+            <span class="lang-ja">鑑定サービスから従業者研修まで、一貫したサービス体制を構築しています。</span>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div>
+            <strong class="lang-zh">全额补偿保障、安心可靠</strong>
+            <strong class="lang-ja">全額補償で安心</strong>
+            <span class="lang-zh">鉴定服务配备全额赔偿保障，让买卖双方更安心。</span>
+            <span class="lang-ja">鑑定サービスは全額補償付き。売り手・買い手双方の安心を支えます。</span>
+          </div>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <div>
+            <strong class="lang-zh">与 NGTC 等权威机构合作</strong>
+            <strong class="lang-ja">NGTC等権威機関との連携</strong>
+            <span class="lang-zh">与中国国检等权威机构合作，确保标准与品质。</span>
+            <span class="lang-ja">中国国検など権威機関と連携し、基準と品質を保証します。</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="lang-zh">联系方式</h2>
+      <h2 class="lang-ja">お問い合わせ・アクセス</h2>
+      <p class="lang-zh">欢迎来访或通过以下方式与我们联系。</p>
+      <p class="lang-ja">お気軽にお越しください。下記までお問い合わせも可能です。</p>
+      <div class="company-info">
+        <dl>
+          <dt class="lang-zh">地址</dt>
+          <dt class="lang-ja">住所</dt>
+          <dd>東京都台東区東上野2-10-2 3階</dd>
+        </dl>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=東京都台東区東上野2-10-2" target="_blank" rel="noopener" class="lang-zh">在 Google 地图中查看</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=東京都台東区東上野2-10-2" target="_blank" rel="noopener" class="lang-ja">Google マップで見る</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-arc" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="name">国際ブランドジューリー流通協会株式会社</div>
+      <div class="addr">〒110-0015 東京都台東区東上野2-10-2 3階　代表取締役 鈴木 彦文</div>
+      <div class="copy lang-zh">© 2025 国際ブランドジューリー流通協会株式会社 All Rights Reserved.</div>
+      <div class="copy lang-ja">© 2025 国際ブランドジューリー流通協会株式会社 All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = 'ijba-lang';
+      var html = document.documentElement;
+      var btnZh = document.querySelector('.lang-switch button[data-lang="zh"]');
+      var btnJa = document.querySelector('.lang-switch button[data-lang="ja"]');
+
+      function setLang(lang) {
+        if (lang === 'ja') {
+          html.setAttribute('data-lang', 'ja');
+          if (btnZh) { btnZh.classList.remove('active'); btnZh.setAttribute('aria-pressed', 'false'); }
+          if (btnJa) { btnJa.classList.add('active'); btnJa.setAttribute('aria-pressed', 'true'); }
+        } else {
+          html.setAttribute('data-lang', 'zh');
+          if (btnZh) { btnZh.classList.add('active'); btnZh.setAttribute('aria-pressed', 'true'); }
+          if (btnJa) { btnJa.classList.remove('active'); btnJa.setAttribute('aria-pressed', 'false'); }
+        }
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      }
+
+      if (btnZh) btnZh.addEventListener('click', function () { setLang('zh'); });
+      if (btnJa) btnJa.addEventListener('click', function () { setLang('ja'); });
+
+      try {
+        var saved = localStorage.getItem(KEY);
+        if (saved === 'ja') setLang('ja');
+        else html.setAttribute('data-lang', 'zh');
+      } catch (e) {
+        html.setAttribute('data-lang', 'zh');
+      }
+    })();
+  </script>
+</body>
+</html>
